@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop - Glits & Beauty Accessories</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="auth.js"></script>
+  <script src="navbar.js"></script>
+  <script src="cart.js"></script>
+</head>
+<body>
+  <!-- Navbar -->
+  <header>
+    <nav class="navbar">
+      <div class="logo">Glits & Beauty</div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html" class="active">Shop</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="account.html" >Account</a></li>
+        <li><a href="cart.html">Cart 🛒</a></li>
+      </ul>
+    </nav>
+  </header>
+    <!-- <nav class="navbar">
+      <h1 class="logo">Glits & Beauty Accessories</h1>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html" class="active">Shop</a></li>
+        <a href="#">About</a>
+      <a href="#">Contact</a>
+       <a href="account.html" class="account-btn">Login / Signup</a>
+         <a href="cart.html" class="cart-btn">🛒 Cart</a>
+      </ul>
+    </nav> -->
+  </header>
+
+  <!-- Shop Section -->
+  <main>
+    <h2 class="page-title">Our Collection</h2>
+    <div id="product-list" class="product-grid">
+      <!-- Products will be loaded here via JS -->
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Glits & Beauty Accessories. All rights reserved.</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const productList = document.getElementById("product-list");
+      let products = JSON.parse(localStorage.getItem("products")) || [];
+
+      if (products.length === 0) {
+        productList.innerHTML = "<p>No products available. Please check back later.</p>";
+        return;
+      }
+
+      products.forEach((product, index) => {
+        let item = document.createElement("div");
+        item.classList.add("product");
+
+        item.innerHTML = `
+          <img src="${product.image}" alt="${product.name}">
+          <h3>${product.name}</h3>
+          <p>${product.price}</p>
+          <button onclick="addToCart(${index})" class="btn-cart">Add to Cart</button>
+        `;
+
+        productList.appendChild(item);
+      });
+    });
+
+    function addToCart(index) {
+      let loggedInUser = localStorage.getItem("loggedInUser");
+
+      if (!loggedInUser) {
+        alert("Please log in or sign up to add items to your cart.");
+        window.location.href = "account.html";
+        return;
+      }
+
+      let products = JSON.parse(localStorage.getItem("products")) || [];
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+      cart.push(products[index]);
+      localStorage.setItem("cart", JSON.stringify(cart));
+
+      alert("Item added to cart!");
+    }
+  </script>
+</body>
+</html>
+
+

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Account - Glits & Beauty Accessories</title>
+  <link rel="stylesheet" href="style.css"/>
+  <script src="auth.js"></script>
+  <script src="navbar.js"></script>
+  <script src="cart.js"></script>
+</head>
+<body>
+  <!-- Full Navbar -->
+  <header>
+    <nav class="navbar">
+      <div class="logo">Glits & Beauty</div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="account.html" class="active">Account</a></li>
+        <li><a href="cart.html">Cart 🛒</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container auth">
+    <h2 class="page-title">Account — Login / Signup</h2>
+
+    <div class="tabs">
+      <button id="tabLogin" class="tab active">Login</button>
+      <button id="tabSignup" class="tab">Signup</button>
+    </div>
+
+    <!-- Login -->
+    <div id="loginCard" class="form-card">
+      <form id="loginForm">
+        <label>Email</label>
+        <input type="email" id="loginEmail" placeholder="you@example.com" required />
+        <label>Password</label>
+        <input type="password" id="loginPassword" placeholder="••••••••" required />
+        <button class="btn-primary" type="submit">Login</button>
+      </form>
+    </div>
+
+    <!-- Signup -->
+    <div id="signupCard" class="form-card hidden">
+      <form id="signupForm">
+        <label>Full Name</label>
+        <input type="text" id="suName" placeholder="Your name" required />
+        <label>Email</label>
+        <input type="email" id="suEmail" placeholder="you@example.com" required />
+        <label>Password</label>
+        <input type="password" id="suPassword" placeholder="Create a password" required />
+        <label>Confirm Password</label>
+        <input type="password" id="suConfirm" placeholder="Repeat password" required />
+        <button class="btn-primary" type="submit">Create Account</button>
+      </form>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Glits & Beauty Accessories. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Tabs
+    const tabLogin = document.getElementById("tabLogin");
+    const tabSignup = document.getElementById("tabSignup");
+    const loginCard = document.getElementById("loginCard");
+    const signupCard = document.getElementById("signupCard");
+
+    tabLogin.addEventListener("click", () => {
+      tabLogin.classList.add("active");
+      tabSignup.classList.remove("active");
+      loginCard.classList.remove("hidden");
+      signupCard.classList.add("hidden");
+    });
+
+    tabSignup.addEventListener("click", () => {
+      tabSignup.classList.add("active");
+      tabLogin.classList.remove("active");
+      signupCard.classList.remove("hidden");
+      loginCard.classList.add("hidden");
+    });
+
+    // Helpers
+    const getUsers = () => JSON.parse(localStorage.getItem("users") || "[]");
+    const saveUsers = (u) => localStorage.setItem("users", JSON.stringify(u));
+
+    // Signup
+    document.getElementById("signupForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("suName").value.trim();
+      const email = document.getElementById("suEmail").value.trim().toLowerCase();
+      const pass = document.getElementById("suPassword").value;
+      const confirm = document.getElementById("suConfirm").value;
+
+      if (pass !== confirm) {
+        alert("Passwords do not match.");
+        return;
+      }
+
+      const users = getUsers();
+      if (users.some(u => u.email === email)) {
+        alert("An account with this email already exists.");
+        return;
+      }
+
+      users.push({ name, email, password: pass });
+      saveUsers(users);
+      localStorage.setItem("loggedInUser", email);
+      alert("Account created! You are now logged in.");
+      window.location.href = "shop.html";
+    });
+
+    // Login
+    document.getElementById("loginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+      const pass = document.getElementById("loginPassword").value;
+
+      const users = getUsers();
+      const found = users.find(u => u.email === email && u.password === pass);
+
+      if (!found) {
+        alert("Invalid email or password.");
+        return;
+      }
+
+      localStorage.setItem("loggedInUser", email);
+      alert("Welcome back!");
+      window.location.href = "shop.html";
+    });
+  </script>
+</body>
+</html>

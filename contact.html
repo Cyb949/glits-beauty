@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact - Glits & Beauty Accessories</title>
+  <link rel="stylesheet" href="style.css"/>
+  <script src="auth.js"></script>
+  <script src="navbar.js"></script>
+  <script src="cart.js"></script>
+</head>
+<body>
+  <!-- Full Navbar -->
+  <header>
+    <nav class="navbar">
+      <div class="logo">Glits & Beauty</div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+        <li><a href="account.html">Account</a></li>
+        <li><a href="cart.html">Cart 🛒</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h2 class="page-title">Contact Us</h2>
+
+    <div class="form-card">
+      <form id="contactForm">
+        <label>Full Name</label>
+        <input type="text" id="cName" placeholder="Your name" required />
+
+        <label>Email</label>
+        <input type="email" id="cEmail" placeholder="you@example.com" required />
+
+        <label>Phone (optional)</label>
+        <input type="tel" id="cPhone" placeholder="+234 ..." />
+
+        <label>Message</label>
+        <textarea id="cMsg" rows="5" placeholder="How can we help?" required></textarea>
+
+        <button class="btn-primary" type="submit">Send Message</button>
+      </form>
+    </div>
+
+    <div class="contact-info">
+      <h3>Other Ways to Reach Us</h3>
+      <p>Email: <a href="mailto:hello@glitsbeauty.com">hello@glitsbeauty.com</a></p>
+      <p>Phone/WhatsApp: <a href="#">+234 000 000 0000</a></p>
+      <p>Instagram: <a href="#">@glitsbeauty</a></p>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Glits & Beauty Accessories. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Simple offline handler: store messages to localStorage
+    document.getElementById("contactForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const msg = {
+        name: document.getElementById("cName").value.trim(),
+        email: document.getElementById("cEmail").value.trim(),
+        phone: document.getElementById("cPhone").value.trim(),
+        message: document.getElementById("cMsg").value.trim(),
+        date: new Date().toISOString()
+      };
+      const list = JSON.parse(localStorage.getItem("messages") || "[]");
+      list.push(msg);
+      localStorage.setItem("messages", JSON.stringify(list));
+      alert("Thank you! Your message has been saved. (Offline mode)");
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
